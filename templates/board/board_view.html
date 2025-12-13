@@ -25,8 +25,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr th:each="board : ${boards}">
-                        <td th:text="${board.id}"></td>
+                    <tr>
+                        <td></td>
                         <td>
                             <a th:href="@{/board_view/{id}(id=${board.id})}">
                                 <span th:text="${board.title}"></span>
@@ -53,11 +53,11 @@
                         </tr>
                     <tr th:each="board : ${boards}">
                         <td>
-                            <div th:if="${board.user == email}"> <!--13주차 연습문제 : 로그인한 사용자로 글의 작성자 수정 권한 부여-->
+                            <div>
                                 <!-- 수정 버튼 -->
                                 <a class="btn btn-warning" href="/portfolio_web_20220991/templates/board/board_edit.html">수정</a>
                                 <!-- 삭제 버튼 -->
-                                <form  method="post" style="display:inline;">
+                                <form style="display:inline;">
                                     <input type="hidden" name="_method" value="delete">
                                     <button type="submit" class="btn btn-danger" href="/portfolio_web_20220991/templates/board/board_list.html">삭제</button>
                                 </form>
