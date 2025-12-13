@@ -14,7 +14,7 @@
             <!-- 게시글 수정 폼 -->
         <div class="mt-4">
             <h2>게시글을 수정 합니다.</h2>
-            <form th:action="@{/api/board_edit/{id}(id=${board.id})}" method="post" name="content">
+            <form  method="post" name="content">
                 <input type="hidden" name="_method" value="put">
                 <div class="form-group">
                     <label for="title">제목:</label>
@@ -24,7 +24,7 @@
                     <label for="content">내용:</label>
                     <textarea class="form-control" id="content" name="content" rows="5" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">수정</button>
+                <button type="submit" class="btn btn-primary" href="/portfolio_web_20220991/templates/board/board_list.html">수정</button>
             </form>
         </div>
         <h2>게시글 목록</h2>
@@ -48,6 +48,7 @@
                                 <span th:text="${board.title}"></span>
                             </a>
                         </td>
+                        <td colspan="5"><a href="/portfolio_web_20220991/templates/board/board_list.html">확인용</a></td>
                         <td th:text="${board.content}"></td>
                         <td th:text="${board.user}"></td>
                         <td th:text="${board.newdate}"></td>
